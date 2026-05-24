@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线GBA游戏</title>
+  <style>
+    body { margin: 0; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; }
+    canvas { border: 2px solid #333; border-radius: 4px; max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <script src="iodineGBA.min.js"></script>
+  <script>
+    var canvas = document.createElement("canvas");
+    document.body.appendChild(canvas);
+    var emulator = new IodineGBA(canvas, {
+      rom: "./game.gba"  // ⚠️ 等会回来改这个名字！
+    });
+    emulator.start();
+  </script>
+</body>
+</html>
